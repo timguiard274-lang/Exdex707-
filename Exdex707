@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXDEX707</title><style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:black;
+    color:white;
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+}
+
+#background{
+    position:fixed;
+    width:100%;
+    height:100%;
+    opacity:0.05;
+    color:white;
+    font-size:50px;
+    line-height:80px;
+    text-align:center;
+    pointer-events:none;
+}
+
+.page{
+    width:100%;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.logo{
+    color:#cc0000;
+    font-size:70px;
+    text-shadow:0 0 10px #660000;
+    margin-bottom:20px;
+}
+
+input{
+    width:280px;
+    padding:12px;
+    margin:8px;
+    background:#111;
+    border:1px solid #cc0000;
+    color:white;
+}
+
+button{
+    padding:12px 20px;
+    margin:8px;
+    border:none;
+    background:#cc0000;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#990000;
+}
+
+#loading{
+    display:none;
+}
+
+#site{
+    display:none;
+    text-align:center;
+}
+
+.bar{
+    width:300px;
+    height:25px;
+    border:1px solid white;
+}
+
+.progress{
+    width:0%;
+    height:100%;
+    background:#cc0000;
+}
+
+.blood{
+    position:fixed;
+    top:0;
+    width:15px;
+    height:150px;
+    background:#990000;
+    border-radius:0 0 20px 20px;
+}
+
+.b1{left:15%;}
+.b2{left:45%;}
+.b3{left:75%;}
+
+.menu{
+    margin-top:20px;
+}
+
+.menu button{
+    margin:5px;
+}
+</style></head>
+<body><div id="background">
+DEATH NOTE DEATH NOTE DEATH NOTE<br>
+DEATH NOTE DEATH NOTE DEATH NOTE<br>
+DEATH NOTE DEATH NOTE DEATH NOTE<br>
+DEATH NOTE DEATH NOTE DEATH NOTE
+</div><div class="blood b1"></div>
+<div class="blood b2"></div>
+<div class="blood b3"></div><div id="login" class="page"><h1 class="logo">EXDEX707</h1><input type="email" placeholder="Votre email">
+<input type="password" placeholder="Mot de passe"><button onclick="startLoading()">Se connecter</button>
+<button onclick="startLoading()">Créer un compte</button>
+
+</div><div id="loading" class="page"><h1>SITE WEB EN COURS...</h1><br><div class="bar">
+<div class="progress" id="progress"></div>
+</div></div><div id="site" class="page"><h1 class="logo">BIENVENUE SUR EXDEX707</h1><p>Actualités</p>
+<p>Informations</p>
+<p>Programmation</p>
+<p>Cybersécurité</p>
+<p>Jeux vidéo</p><div class="menu">
+<button>Accueil</button>
+<button>Actualités</button>
+<button>Profil</button>
+<button>Déconnexion</button>
+</div></div><script>
+
+function startLoading(){
+
+document.getElementById("login").style.display="none";
+document.getElementById("loading").style.display="flex";
+
+let width=0;
+
+let interval=setInterval(function(){
+
+width++;
+
+document.getElementById("progress").style.width=width+"%";
+
+if(width>=100){
+
+clearInterval(interval);
+
+document.getElementById("loading").style.display="none";
+document.getElementById("site").style.display="flex";
+
+}
+
+},40);
+
+}
+
+</script></body>
+</html>
