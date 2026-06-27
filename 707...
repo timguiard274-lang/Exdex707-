@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>What Can JavaScript Do?</h2>
+
+<p id="demo">JavaScript can change HTML content.</p>
+
+<button type="button" onclick="document.getElementById('demo').innerHTML = 'Hello JavaScript!'">Click Me!</button>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>707 Troll</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#000;
+    overflow:hidden;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.background{
+    position:fixed;
+    inset:0;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
+    gap:25px;
+    padding:20px;
+    opacity:.12;
+    user-select:none;
+}
+
+.background span{
+    color:white;
+    font-size:40px;
+    font-weight:bold;
+    text-align:center;
+}
+
+.center{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    color:white;
+    z-index:10;
+}
+
+h1{
+    font-size:3rem;
+    text-shadow:0 0 20px white;
+}
+
+p{
+    margin-top:20px;
+    font-size:1.4rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="background" id="bg"></div>
+
+<div class="center">
+<h1>😈 Troll 😈</h1>
+<p>Si tu vois ça, sache que tu as perdu <b>5 minutes</b> de ta vie.</p>
+</div>
+
+<script>
+const bg=document.getElementById("bg");
+
+for(let i=0;i<600;i++){
+    const s=document.createElement("span");
+    s.textContent="707";
+    bg.appendChild(s);
+}
+</script>
+
+</body>
+</html>
